@@ -43,7 +43,7 @@ export default async function PublicLayout({
   ]);
 
   const { themeId, isPreview, persistedThemeId } = themeState;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   const brandName = settings.brand_name || 'GMDware';
 
   const organizationSchema = {
@@ -59,7 +59,7 @@ export default async function PublicLayout({
     sameAs: socialLinks.map((s: any) => s.url).filter(Boolean),
     contactPoint: {
       '@type': 'ContactPoint',
-      email: settings.contact_email || 'inquiries@gmdware.com',
+      email: settings.contact_email || 'gmdware@gmail.com',
       contactType: 'technical consultations',
     },
   };

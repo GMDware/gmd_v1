@@ -25,7 +25,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   return {
     title: 'User Guide & Platform Directory — GMDware',
     description:

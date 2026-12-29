@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
     p.shortDescription ||
     `Architectural case study detailing the engineering and systems architecture of ${p.title}.`;
   const heroUrl = p.heroImage?.url || p.heroImageUrl;
-  const canonical = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com'}/work/${slug}`;
+  const canonical = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app'}/work/${slug}`;
 
   return {
     title,
@@ -172,7 +172,7 @@ export default async function CaseStudyPage({ params, searchParams }: CaseStudyP
     },
   ].filter((d) => Boolean(d.content && d.content.trim().length > 0));
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',

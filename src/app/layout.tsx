@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'GMDware Engineering' }],
   creator: 'GMDware',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app'),
   openGraph: {
     type: 'website',
     locale: 'en_US',

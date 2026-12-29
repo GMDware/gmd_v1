@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { THEME_PREVIEW_COOKIE } from '@/lib/theme/resolver';
+import { THEME_ACTIVE_COOKIE, THEME_PREVIEW_COOKIE } from '@/lib/theme/resolver';
 import { isValidTheme } from '@/lib/theme/registry';
 
 export async function POST(req: NextRequest) {
@@ -9,11 +9,13 @@ export async function POST(req: NextRequest) {
     const themeId = body.themeId;
 
     const isSetAction = action === 'set' && isValidTheme(themeId);
+    const isActivateAction = action === 'activate' && isValidTheme(themeId);
     const response = NextResponse.json({
       success: true,
       data: {
         action,
         previewTheme: isSetAction ? themeId : null,
+        activeTheme: isActivateAction ? themeId : null,
       },
     });
 
@@ -24,6 +26,9 @@ export async function POST(req: NextRequest) {
         sameSite: 'lax',
         httpOnly: false, // Accessible to client components
       });
+    } else if (isActivateAction) {
+      response.cookies.set(THEME_ACTIVE_COOKIE, themeId, { path:'/', maxAge:60*60*24*365, sameSite:'lax', httpOnly:false });
+      response.cookies.delete({ name: THEME_PREVIEW_COOKIE, path:'/' });
     } else if (action === 'clear' || body.clear) {
       response.cookies.delete({
         name: THEME_PREVIEW_COOKIE,

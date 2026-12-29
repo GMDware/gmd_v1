@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
 
   const title = `${article.title} | GMDware Engineering Insights`;
   const description = article.summary || 'Technical perspectives and architectural essays by GMDware engineering leadership.';
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   const canonical = `${siteUrl}/insights/${slug}`;
   const coverUrl = (article as any).coverImage?.url;
 
@@ -74,7 +74,7 @@ export default async function InsightDetailPage({ params, searchParams }: Insigh
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   const coverUrl = (article as any).coverImage?.url;
   const authorName = (article as any).author?.name || 'GMDware Engineering Leadership';
 

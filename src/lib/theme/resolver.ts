@@ -4,6 +4,7 @@ import { ThemeId } from './types';
 import { DEFAULT_THEME_ID, isValidTheme, sanitizeThemeId } from './registry';
 
 export const THEME_PREVIEW_COOKIE = 'gmdware_theme_preview';
+export const THEME_ACTIVE_COOKIE = 'gmdware_theme_active';
 
 export interface ResolvedThemeState {
   themeId: ThemeId;
@@ -63,7 +64,15 @@ export async function resolveActiveTheme(
     // cookies() might fail in certain static or non-request contexts; ignore safely
   }
 
-  // 4. Default to persisted production theme
+  // 4. Visitor-activated theme (not a preview: no banner)
+  try {
+    const cookieStore = await cookies();
+    const activeVal = cookieStore.get(THEME_ACTIVE_COOKIE)?.value;
+    if (activeVal && isValidTheme(activeVal)) {
+      return { themeId: activeVal, isPreview: false, persistedThemeId };
+    }
+  } catch {}
+  // 5. Default to persisted production theme
   return {
     themeId: persistedThemeId,
     isPreview: false,

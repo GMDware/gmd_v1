@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ThemeSwitcher } from '@/components/public/ThemeSwitcher';
 import { GMDwareLogo } from '@/components/ui/GMDwareLogo';
 import { Menu, X, ArrowUpRight, Sparkles, Orbit, Radio } from 'lucide-react';
 
@@ -86,7 +87,7 @@ export const NexusHeader: React.FC<NexusHeaderProps> = ({
         </nav>
 
         {/* Right Action: Connection Signal & Mobile Toggle */}
-        <div className="flex items-center gap-3 pointer-events-auto">
+        <div className="flex items-center gap-3 pointer-events-auto"><ThemeSwitcher variant="compact" />
           <Link
             href="/contact"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 hover:border-cyan-400 text-xs font-medium text-white backdrop-blur-xl transition-all shadow-[0_0_20px_rgba(0,242,254,0.15)] hover:shadow-[0_0_25px_rgba(0,242,254,0.3)] group"

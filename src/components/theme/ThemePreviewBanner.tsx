@@ -45,9 +45,10 @@ export const ThemePreviewBanner: React.FC<ThemePreviewBannerProps> = ({
       await fetch('/api/v1/theme/preview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'set', themeId }),
+        body: JSON.stringify({ action: 'activate', themeId }),
       });
-      document.cookie = `gmdware_theme_preview=${themeId}; path=/; max-age=31536000; SameSite=Lax`;
+      document.cookie = `gmdware_theme_active=${themeId}; path=/; max-age=31536000; SameSite=Lax`;
+      document.cookie = 'gmdware_theme_preview=; path=/; max-age=0; SameSite=Lax';
       document.documentElement.setAttribute('data-theme', themeId);
 
       // 2. If user is authenticated as admin, also persist to database

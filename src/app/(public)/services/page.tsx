@@ -83,7 +83,7 @@ export default async function ServicesPage({
     return <AtelierServices services={services} technologies={technologies} isStandalone={true} />;
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

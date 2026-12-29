@@ -21,10 +21,10 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   const [switchingTo, setSwitchingTo] = useState<string | null>(null);
 
   // Active theme is either 'atelier' or defaults to 'systems'
-  const activeTheme = themeId === 'atelier' ? 'atelier' : 'systems';
-  const isDark = activeTheme === 'systems';
+  const activeTheme = themeId;
+  const isDark = activeTheme !== 'atelier';
 
-  const switchTheme = async (targetTheme: 'systems' | 'atelier') => {
+  const switchTheme = async (targetTheme: 'systems' | 'nexus' | 'atelier') => {
     if (targetTheme === activeTheme || isPending) return;
 
     setSwitchingTo(targetTheme);
@@ -34,11 +34,12 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
       await fetch('/api/v1/theme/preview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'set', themeId: targetTheme }),
+        body: JSON.stringify({ action: 'activate', themeId: targetTheme }),
       });
 
       // Also set directly in cookie for immediate client-side and subsequent SSR pickup
-      document.cookie = `gmdware_theme_preview=${targetTheme}; path=/; max-age=2592000; SameSite=Lax`;
+      document.cookie = `gmdware_theme_active=${targetTheme}; path=/; max-age=31536000; SameSite=Lax`;
+      document.cookie = 'gmdware_theme_preview=; path=/; max-age=0; SameSite=Lax';
       document.documentElement.setAttribute('data-theme', targetTheme);
 
       startTransition(() => {
@@ -56,7 +57,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
 
   // Compact Single Toggle (for mobile header bar)
   if (variant === 'compact') {
-    const nextTheme = activeTheme === 'systems' ? 'atelier' : 'systems';
+    const nextTheme = activeTheme === 'systems' ? 'nexus' : activeTheme === 'nexus' ? 'atelier' : 'systems';
     return (
       <button
         type="button"
@@ -77,7 +78,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         ) : isDark ? (
           <>
             <Terminal className="w-3.5 h-3.5 text-[#00D2FF]" />
-            <span className="text-[11px] font-semibold">SYS</span>
+            <span className="text-[11px] font-semibold">{activeTheme === 'nexus' ? 'NEX' : 'SYS'}</span>
           </>
         ) : (
           <>
@@ -114,6 +115,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
           <span>GMDware Systems</span>
         </button>
 
+        <button type="button" onClick={() => switchTheme('nexus')} disabled={isPending} className={cn('flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2', activeTheme==='nexus' ? 'bg-cyan-500 text-black font-bold' : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600')}><span>Nexus</span></button>
         <button
           type="button"
           onClick={() => switchTheme('atelier')}
@@ -175,6 +177,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         <span className="font-mono text-[11px] tracking-wide">SYSTEMS</span>
       </button>
 
+      <button type="button" onClick={() => switchTheme('nexus')} disabled={isPending} aria-pressed={activeTheme==='nexus'} title="Switch to GMDware NEXUS" className={cn('relative px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5', activeTheme==='nexus' ? 'bg-cyan-400 text-black font-bold' : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')}><span className="font-mono text-[11px] tracking-wide">NEXUS</span></button>
       {/* ATELIER Theme Tab */}
       <button
         type="button"

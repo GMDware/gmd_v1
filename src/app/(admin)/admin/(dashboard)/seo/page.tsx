@@ -52,8 +52,8 @@ export default function AdminSEOPage() {
     ogTitle: 'GMDware — Enterprise Software & Systems Architecture',
     ogDescription:
       'Architecting resilient enterprise software, real-time distributed telemetry, and cinematic digital flagships.',
-    ogImage: 'https://gmdware.com/og-image.png',
-    canonicalUrl: 'https://gmdware.com',
+    ogImage: 'https://gmd-v1.vercel.app/og-image.png',
+    canonicalUrl: 'https://gmd-v1.vercel.app',
     noIndex: false,
   });
 
@@ -77,7 +77,7 @@ export default function AdminSEOPage() {
           ogTitle: '',
           ogDescription: '',
           ogImage: '',
-          canonicalUrl: `https://gmdware.com/${route === 'global' ? '' : route}`,
+          canonicalUrl: `https://gmd-v1.vercel.app/${route === 'global' ? '' : route}`,
           noIndex: false,
         });
       }
@@ -217,7 +217,7 @@ export default function AdminSEOPage() {
                     type="url"
                     value={form.canonicalUrl || ''}
                     onChange={(e) => setForm({ ...form, canonicalUrl: e.target.value })}
-                    placeholder="https://gmdware.com"
+                    placeholder="https://gmd-v1.vercel.app"
                     className="w-full px-3.5 py-2 bg-[#05070B] border border-white/10 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-[#00F2FE]"
                   />
                 </div>
@@ -258,7 +258,7 @@ export default function AdminSEOPage() {
                     type="url"
                     value={form.ogImage || ''}
                     onChange={(e) => setForm({ ...form, ogImage: e.target.value })}
-                    placeholder="https://gmdware.com/og-image.png"
+                    placeholder="https://gmd-v1.vercel.app/og-image.png"
                     className="w-full px-3.5 py-2 bg-[#05070B] border border-white/10 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-[#00F2FE]"
                   />
                 </div>

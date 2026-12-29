@@ -545,7 +545,7 @@ export class DataStore {
             'Cloud Engineering',
           ];
 
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmdware.com';
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
     const canonical = setting?.canonicalUrl || `${baseUrl}${routePath === '/' ? '' : routePath}`;
 
     return {
