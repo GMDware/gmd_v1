@@ -315,7 +315,7 @@ export class EmailService {
    */
   static async sendInquiryNotification(data: InquiryEmailData): Promise<{ sent: boolean; error?: string }> {
     const targetRecipient = process.env.NOTIFICATION_EMAIL || 'gmdware@gmail.com';
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gmd-v1.vercel.app';
     const dashboardUrl = `${siteUrl}/admin/inquiries`;
 
     const htmlContent = this.generateInquiryHtml(data, dashboardUrl);
@@ -359,7 +359,7 @@ Reply Direct: mailto:${data.email}
 
     try {
       const info = await transporter.sendMail({
-        from: process.env.EMAIL_FROM || `"GMDware Studio" <${process.env.SMTP_USER || 'notifications@gmdware.com'}>`,
+        from: process.env.EMAIL_FROM || `"GMDware Studio" <${process.env.SMTP_USER || 'gmdware@gmail.com'}>`,
         to: targetRecipient,
         replyTo: data.email,
         subject: `[New Inquiry] ${data.fullName} — ${data.projectType || 'Digital Project'} (${data.companyName || 'Direct'})`,
