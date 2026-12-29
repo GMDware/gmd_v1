@@ -192,21 +192,9 @@ export class DataStore {
           where.category = { slug: options.categorySlug };
         }
 
+        const { ProjectService } = await import('@/services/project.service');
+        await ProjectService.autoSeedIfEmpty();
         let projects = await prisma.project.findMany({
-          where,
-          include: {
-            category: true,
-            caseStudy: true,
-            technologies: { include: { technology: true } },
-            heroImage: true,
-          },
-          orderBy: { displayOrder: 'asc' },
-        });
-
-        if (!projects || projects.length === 0) {
-          const { ProjectService } = await import('@/services/project.service');
-          await ProjectService.autoSeedIfEmpty();
-          projects = await prisma.project.findMany({
             where,
             include: {
               category: true,
@@ -216,10 +204,17 @@ export class DataStore {
             },
             orderBy: { displayOrder: 'asc' },
           });
-        }
 
         if (projects && projects.length > 0) {
-          return projects.map((p: any) => ({
+          const dbSlugs = new Set(projects.map((p: any) => p.slug));
+          const flagshipSeed = INITIAL_SEED_DATA.projects.filter(
+            (p) => ['benaa-platform', 'naja-app'].includes(p.slug) && !dbSlugs.has(p.slug)
+              && (!options?.featuredOnly || p.isFeatured)
+              && (!options?.categorySlug || (p as any).categorySlug === options.categorySlug)
+          );
+          return [...flagshipSeed, ...projects].sort(
+            (a: any, b: any) => (a.displayOrder ?? 99) - (b.displayOrder ?? 99)
+          ).map((p: any) => ({
             ...p,
             heroImage: p.heroImage
               ? {

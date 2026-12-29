@@ -445,7 +445,7 @@ export const INITIAL_SEED_DATA: SeedDataStructure = {
   displayOrder: 0,
   technologyIds: ['tech-next', 'tech-ts', 'tech-pg', 'tech-tailwind', 'tech-react'],
   liveUrl: 'https://bnaa.vercel.app/',
-  heroImageUrl: '/projects/benaa.png',
+  heroImageUrl: '/work-assets/benaa.png',
   seoTitle: 'Benaa — Construction & Engineering Management Platform | GMDware',
   seoDescription: 'Benaa is a live multi-tenant SaaS for contracting companies: projects, contracts, progress claims and Egyptian price-difference calculations, in Arabic and English.',
   seoKeywords: ['https://bnaa.vercel.app/', 'construction management software', 'progress claims', 'price differences', 'SaaS', 'Egypt'],
@@ -484,7 +484,7 @@ export const INITIAL_SEED_DATA: SeedDataStructure = {
       displayOrder: 1,
       technologyIds: ['tech-react', 'tech-ts', 'tech-tailwind'],
       liveUrl: 'https://naja-ten.vercel.app/',
-      heroImageUrl: '/projects/naja.png',
+      heroImageUrl: '/work-assets/naja.png',
       caseStudy: {
         summary: 'A complete daily Islamic companion that works offline first — mushaf, prayer, adhkar and radio in one calm app.',
         metrics: [
