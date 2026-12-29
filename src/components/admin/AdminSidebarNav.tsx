@@ -20,6 +20,8 @@ import {
   Settings,
   Share2,
   Palette,
+  Newspaper,
+  BarChart3,
 } from 'lucide-react';
 
 interface NavItem {
@@ -39,6 +41,8 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Delivery Process', href: '/admin/process', icon: Workflow },
   { label: 'Company & Values', href: '/admin/company', icon: Building2 },
   { label: 'Homepage Content', href: '/admin/homepage', icon: Layout },
+  { label: 'Proof Metrics', href: '/admin/metrics', icon: BarChart3 },
+  { label: 'Insights & Articles', href: '/admin/insights', icon: Newspaper },
   { label: 'Navigation Menus', href: '/admin/navigation', icon: Navigation },
   { label: 'Social Links', href: '/admin/social', icon: Share2 },
   { label: 'SEO & Metadata', href: '/admin/seo', icon: Globe },

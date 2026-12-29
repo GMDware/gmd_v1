@@ -60,7 +60,7 @@ function AdminLoginForm() {
           type="email"
           required
           autoComplete="email"
-          placeholder="name@gmdware.com"
+          placeholder="Enter admin email"
           leftElement={<Mail className="w-4 h-4" />}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
