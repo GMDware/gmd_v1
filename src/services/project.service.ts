@@ -52,63 +52,87 @@ export class ProjectService {
         techMap.set(tech.slug, createdTech.id);
       }
 
-      // Seed missing projects item-by-item preserving existing projects (like TripStore)
-      for (const p of INITIAL_SEED_DATA.projects) {
-        const existing = await prisma.project.findFirst({
-          where: {
-            OR: [
-              { id: p.id },
-              { slug: p.slug },
-            ],
-            deletedAt: null,
-          },
-        });
-        if (existing) continue;
+      // Seed only real flagship products; demo seed entries stay out of the live DB.
+      const LIVE_SEED_SLUGS = new Set(['benaa-platform', 'naja-app']);
+      for (const p of INITIAL_SEED_DATA.projects.filter((x) => LIVE_SEED_SLUGS.has(x.slug))) {
+        try {
+          const existing = await prisma.project.findFirst({
+            where: { slug: p.slug, deletedAt: null },
+          });
 
-        const resolvedCategoryId =
-          categoryMap.get(p.categoryId) ||
-          categoryMap.get((p as any).categorySlug) ||
-          Array.from(categoryMap.values())[0];
+          let heroImageId: string | undefined;
+          if ((p as any).heroImageUrl) {
+            const url = (p as any).heroImageUrl as string;
+            const media = await prisma.mediaAsset.upsert({
+              where: { storageKey: url },
+              update: { storageUrl: url },
+              create: {
+                fileName: url.split('/').pop() || 'project.png',
+                originalName: url.split('/').pop() || 'project.png',
+                mimeType: 'image/png',
+                sizeBytes: 0,
+                storageKey: url,
+                storageUrl: url,
+                provider: 'local',
+                altText: p.title,
+              },
+            });
+            heroImageId = media.id;
+          }
 
-        const resolvedTechIds = ((p as any).technologyIds || [])
-          .map((id: string) => techMap.get(id))
-          .filter(Boolean) as string[];
+          if (existing) {
+            if (heroImageId && !existing.heroImageId) {
+              await prisma.project.update({ where: { id: existing.id }, data: { heroImageId } });
+            }
+            continue;
+          }
 
-        const {
-          caseStudy,
-          technologyIds,
-          categorySlug,
-          uxApproach,
-          uiApproach,
-          liveUrl,
-          href,
-          isConcept,
-          conceptBadge,
-          archetype,
-          ...projData
-        } = p as any;
+          const resolvedCategoryId =
+            categoryMap.get(p.categoryId) ||
+            categoryMap.get((p as any).categorySlug) ||
+            Array.from(categoryMap.values())[0];
+          const resolvedTechIds = ((p as any).technologyIds || [])
+            .map((id: string) => techMap.get(id))
+            .filter(Boolean) as string[];
+          const {
+            id: _seedId,
+            caseStudy,
+            technologyIds,
+            categorySlug,
+            uxApproach,
+            uiApproach,
+            liveUrl,
+            heroImageUrl,
+            href,
+            isConcept,
+            conceptBadge,
+            archetype,
+            ...projData
+          } = p as any;
 
-        await prisma.project.create({
-          data: {
-            ...projData,
-            categoryId: resolvedCategoryId,
-            technologies: resolvedTechIds.length
-              ? {
-                  create: resolvedTechIds.map((tId) => ({ technologyId: tId })),
-                }
-              : undefined,
-            caseStudy: caseStudy
-              ? {
-                  create: {
-                    summary: caseStudy.summary || '',
-                    metrics: caseStudy.metrics,
-                    testimonial: caseStudy.testimonial,
-                    status: p.status || 'PUBLISHED',
-                  },
-                }
-              : undefined,
-          },
-        });
+          await prisma.project.create({
+            data: {
+              ...projData,
+              categoryId: resolvedCategoryId,
+              heroImageId,
+              technologies: resolvedTechIds.length
+                ? { create: resolvedTechIds.map((tId) => ({ technologyId: tId })) }
+                : undefined,
+              caseStudy: caseStudy
+                ? {
+                    create: {
+                      summary: caseStudy.summary || '',
+                      metrics: caseStudy.metrics,
+                      testimonial: caseStudy.testimonial ?? undefined,
+                      status: p.status || 'PUBLISHED',
+                    },
+                  }
+                : undefined,
+            },
+          });
+        } catch (itemErr) {
+          console.error('Project auto-seed item notice:', p.slug, itemErr);
+        }
       }
     } catch (seedErr) {
       console.error('Project auto-seed notice:', seedErr);

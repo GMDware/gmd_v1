@@ -111,10 +111,14 @@ export interface SeedDataStructure {
     displayOrder: number;
     technologyIds: string[];
     liveUrl?: string;
+    heroImageUrl?: string;
+    seoTitle?: string;
+    seoDescription?: string;
+    seoKeywords?: string[];
     caseStudy?: {
       summary: string;
       metrics: Array<{ label: string; value: string }>;
-      testimonial: { quote: string; author: string; role: string; organization: string };
+      testimonial?: { quote: string; author: string; role: string; organization: string };
     };
   }>;
   processSteps: Array<{
@@ -417,6 +421,79 @@ export const INITIAL_SEED_DATA: SeedDataStructure = {
   ],
 
   projects: [
+    {
+  id: 'proj-benaa',
+  title: 'Benaa — Construction & Engineering Management Platform',
+  slug: 'benaa-platform',
+  shortDescription: 'A live multi-tenant SaaS platform for contracting companies: projects, contracts, progress claims, price-difference calculations, procurement, inventory, employees and documents — in Arabic (RTL) and English.',
+  fullDescription: 'Benaa is a multi-tenant SaaS platform where each contracting company gets its own isolated workspace. It covers projects and tasks; contracts, progress claims and price-difference calculations (فروق الأسعار) following Egyptian technical-office practice; finance, procurement and inventory; clients, employees and attendance; private document storage with signed access links; reports with CSV export; team invitations with roles, in-app notifications, and subscription plans with server-enforced limits; plus an installable PWA and a public Arabic-first landing page. Safeguards are built into the workflow: claims start as drafts, submitted claim lines are frozen, claim approval is restricted to owners/admins, and contract terms freeze once a claim is approved.',
+  categoryId: 'cat-enterprise',
+  clientName: 'Live product — in pilot use',
+  clientVisibility: true,
+  projectType: 'Multi-Tenant SaaS Platform',
+  challenge: 'Contracting companies run projects, contracts, progress claims, price-difference calculations, procurement, inventory, employees and documents across scattered spreadsheets and paper files. The hardest part is technical-office work: a single project can sit under more than one contract, each with its own bill of quantities, claims and deductions — and mixing them up costs real money.',
+  strategy: 'Model the real technical-office workflow first — one project, multiple independent contracts, claims that freeze once submitted — then build the surrounding operations (finance, procurement, inventory, HR, documents) around that core, with tenant isolation enforced in the database, not just the UI.',
+  designApproach: 'Arabic-first RTL interface with a full English toggle, architectural brand identity, and wide modal forms designed for dense engineering data entry.',
+  uxApproach: 'Confirmation warnings before any archive/hide action, restore paths for archived records, and claim calculations that always show their inputs so engineers can verify every number.',
+  uiApproach: 'Deep navy, primary blue and emerald design system with responsive dashboards, status badges and honest empty states — no placeholder data anywhere.',
+  architecture: 'Next.js App Router with server-side authorization on every action; Supabase (Auth, PostgreSQL, private Storage) with Row Level Security tenant isolation on every tenant-owned table.',
+  development: 'TypeScript end to end, decimal-safe money handling, a claim state machine (draft → submitted → approved → paid) enforced in the database, and automated tests for financial calculations including the Egyptian price-difference formula.',
+  infrastructure: 'Deployed on Vercel with Supabase PostgreSQL and private object storage; signed download URLs, subscription plan limits enforced server-side, and an installable PWA shell.',
+  results: 'Live in production and in a real pilot inside a contracting company: a Sohag site-development project runs in the system under two separate contracts — public/private-sector and government — so their claims never mix. The platform is being shaped by the same technical-office work it was built to replace.',
+  isFeatured: true,
+  status: 'PUBLISHED',
+  displayOrder: 0,
+  technologyIds: ['tech-next', 'tech-ts', 'tech-pg', 'tech-tailwind', 'tech-react'],
+  liveUrl: 'https://bnaa.vercel.app/',
+  heroImageUrl: '/projects/benaa.png',
+  seoTitle: 'Benaa — Construction & Engineering Management Platform | GMDware',
+  seoDescription: 'Benaa is a live multi-tenant SaaS for contracting companies: projects, contracts, progress claims and Egyptian price-difference calculations, in Arabic and English.',
+  seoKeywords: ['https://bnaa.vercel.app/', 'construction management software', 'progress claims', 'price differences', 'SaaS', 'Egypt'],
+  caseStudy: {
+    summary: 'A working product in a sector GMDware knows from the inside — built for the exact technical-office paperwork contracting companies run on, and now in real pilot use.',
+    metrics: [
+      { label: 'Status', value: 'Live — in pilot use' },
+      { label: 'Languages', value: 'Arabic (RTL) + English' },
+      { label: 'Tenancy', value: 'Multi-tenant, RLS-isolated' },
+    ],
+    // No testimonial: do not publish one until the pilot company approves it.
+  },
+},
+    {
+      id: 'proj-naja',
+      title: 'naja — Offline-First Islamic App',
+      slug: 'naja-app',
+      shortDescription: 'An offline-first Islamic app with true Madinah mushaf pages, prayer times and adhan, adhkar, lessons, Quran radio and home-screen widgets.',
+      fullDescription: 'naja is an offline-first Islamic app built for daily use without depending on a connection: a true 15-line Madinah mushaf with horizontal RTL reading, prayer times with adhan, morning and evening adhkar, tajweed audio, lessons and seerah, background Quran radio, widgets and periodic quotes with quiet hours.',
+      categoryId: 'cat-digital-product',
+      categorySlug: 'digital-product',
+      clientName: 'Live product — Android & web',
+      clientVisibility: true,
+      projectType: 'Mobile Application',
+      challenge: 'Most Islamic apps depend on a constant connection and scatter the daily essentials — mushaf, prayer times, adhkar — across heavy interfaces.',
+      strategy: 'Bundle the core content on-device for a true offline experience, keep the interface calm and Arabic-first, and use native services for adhan, radio and widgets.',
+      designApproach: 'Calm dark-green identity with gold accents, large Arabic typography and a mushaf experience that matches the printed Madinah layout.',
+      uxApproach: 'Daily essentials one tap away, quiet hours for quotes, and voice-only tones with no music.',
+      uiApproach: 'Arabic RTL interface designed phone-first, with home-screen widgets for prayer times.',
+      architecture: 'React and Capacitor for Android with a web build, Supabase for account and sync features, and bundled offline content.',
+      development: 'TypeScript end to end with native Android services for background radio, adhan notifications and widgets.',
+      infrastructure: 'Web version deployed on Vercel; Android builds distributed directly while Google Play release is prepared.',
+      results: 'Live on the web with Android releases in active use and continuous iteration from real on-device feedback.',
+      isFeatured: true,
+      status: 'PUBLISHED',
+      displayOrder: 1,
+      technologyIds: ['tech-react', 'tech-ts', 'tech-tailwind'],
+      liveUrl: 'https://naja-ten.vercel.app/',
+      heroImageUrl: '/projects/naja.png',
+      caseStudy: {
+        summary: 'A complete daily Islamic companion that works offline first — mushaf, prayer, adhkar and radio in one calm app.',
+        metrics: [
+          { label: 'Status', value: 'Live — Android & web' },
+          { label: 'Core', value: 'Offline-first' },
+          { label: 'Mushaf', value: 'True Madinah 15-line pages' },
+        ],
+      },
+    },
     {
       id: 'proj-horizon',
       title: 'Horizon — Structured Onboarding Engine',
